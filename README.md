@@ -5,7 +5,6 @@ This folder contains Python scripts and data files. Use either a virtual environ
 Required files (keep in this folder):
 - `Stocks_data.csv`
 - `market_Factor_risk_Free.csv`
-- One Python script to run (e.g., `Assignment_XXXX_Codes.py`)
 - `requirements.txt`
 
 Typical outputs (created after running the script, if applicable):
@@ -26,7 +25,7 @@ pip install -r requirements.txt
 ```
 3) Run the script (replace file name with your script)
 ```bash
-python Assignment_2022CSB1093_Codes.py
+python Assignment_2022CSB1093_2022CEB1027_Codes.py
 ```
 4) Deactivate when done (optional)
 ```bash
@@ -40,7 +39,7 @@ pip3 install --user -r requirements.txt
 ```
 2) Run the script (replace file name with your script)
 ```bash
-python3 Assignment_2022CSB1093_Codes.py
+python3 Assignment_2022CSB1093_2022CEB1027_Codes.py
 ```
 
 ### Notes
