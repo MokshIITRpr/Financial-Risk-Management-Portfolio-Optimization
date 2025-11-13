@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
 """
-MA634: Financial Risk Management — Assignment Engine (Treynor–Black enabled)
+MA634: Financial Risk Management
 
 This script builds and backtests four portfolios — GMV, Tangency (mean–variance efficient),
 Equal-Weight (EW), and an Active-Alpha portfolio — against NIFTY 50 using a rolling
 6-month formation / 3-month holding scheme from 2009–2022. It also estimates and
 backtests 99% historical VaR at the 3-month horizon.
-
-Robustness/features:
- - Cleans universe by dropping partially observed stocks and near-constant series.
- - Robust covariance preprocessing (remove NaN/Inf, symmetrize, clip eigenvalues, add ridge).
- - Robust pseudo-inverse with adaptive ridge (safe_pinv).
- - Active sleeve built Treynor–Black style (w0_i = alpha_i / sigma2_ei), combined with market.
- - Safe indexing / alignment for VaR and returns.
 """
 import os
 import math
@@ -273,6 +266,7 @@ def load_data(stocks_path: str, factors_path: str) -> Tuple[pd.DataFrame, pd.Dat
     factors = factors.dropna(subset=["Date"]).set_index("Date").sort_index()
     if "MF" not in factors.columns or "RF" not in factors.columns:
         raise ValueError("Factors file must contain columns 'MF' and 'RF'.")
+    # MF given as percentage, convert to decimal
     factors["MF"] = pd.to_numeric(factors["MF"], errors="coerce") / 100.0
     factors["RF"] = pd.to_numeric(factors["RF"], errors="coerce")
     return prices_raw, factors
